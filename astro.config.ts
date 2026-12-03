@@ -5,6 +5,15 @@ import { defineConfig } from "astro/config";
 import { resolve } from "path";
 
 // https://astro.build/config
+// graph-italia-components default-imports these CJS packages: bundle them so Vite
+// handles the interop (in Node the default import would be the whole module object)
+const ssrNoExternal = [
+  "graph-italia-components",
+  "echarts-for-react",
+  "react-data-table-component",
+  "styled-components",
+];
+
 export default defineConfig({
   site: process.env.SITE_URL,
   i18n: {
@@ -39,11 +48,20 @@ export default defineConfig({
   },
   vite: {
     ssr: {
-      noExternal: ["dataviz-components"],
+      noExternal: ssrNoExternal,
+    },
+    // Astro 7 prerenders in its own Vite environment, which doesn't inherit `ssr.noExternal`
+    environments: {
+      prerender: {
+        resolve: {
+          noExternal: ssrNoExternal,
+        },
+      },
     },
     resolve: {
       alias: {
-        "/^@(.*)$/": resolve("./src/*"),
+        // Sass imports don't go through tsconfig `paths` (Vite's resolve.tsconfigPaths)
+        "@styles": resolve("./src/styles"),
         "@splidejs/splide/src/css/core/index": resolve(
           "node_modules/@splidejs/splide/src/css/core/index.scss",
         ),
