@@ -53,16 +53,8 @@
     "eslint": "^9.39.2",
     "eslint-plugin-astro": "^1.5.0",
     "eslint-plugin-unused-imports": "^4.3.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.1.5",
     "prettier-plugin-astro": "^0.14.1",
     "sass-embedded": "^1.89.2",
-    "typescript": "^7.0.2"
-  },
-  "lint-staged": {
-    "**/*.{js,ts,tsx,astro,scss}": [
-      "eslint --fix",
-      "prettier . --write --ignore-unknown"
-    ]
+    "typescript": "^5.9.3"
   }
 }

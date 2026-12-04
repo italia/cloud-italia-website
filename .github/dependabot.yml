@@ -7,3 +7,8 @@ updates:
     # Check the npm registry for updates every day (weekdays)
     schedule:
       interval: "daily"
+    ignore:
+      # TypeScript 7 (native Go compiler) has no JS compiler API,
+      # which gql.tada / @astrojs/check still depend on.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
