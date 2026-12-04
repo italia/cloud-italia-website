@@ -59,14 +59,34 @@ export default defineConfig({
       },
     },
     resolve: {
-      alias: {
+      alias: [
         // Sass imports don't go through tsconfig `paths` (Vite's resolve.tsconfigPaths)
-        "@styles": resolve("./src/styles"),
-        "@splidejs/splide/src/css/core/index": resolve(
-          "node_modules/@splidejs/splide/src/css/core/index.scss",
-        ),
-        "@bootstrap-src": "/node_modules/bootstrap-italia/src",
-      },
+        { find: "@styles", replacement: resolve("./src/styles") },
+        {
+          find: "@splidejs/splide/src/css/core/index",
+          replacement: resolve(
+            "node_modules/@splidejs/splide/src/css/core/index.scss",
+          ),
+        },
+        {
+          find: "@bootstrap-src",
+          replacement: "/node_modules/bootstrap-italia/src",
+        },
+        // graph-italia-components ("type": "module") default-imports these CJS
+        // packages. Vite 8 applies Node's interop there, so the default import
+        // is the whole module object and React fails (minified error #130).
+        // Point them to their ESM builds instead.
+        {
+          find: /^echarts-for-react$/,
+          replacement: resolve("node_modules/echarts-for-react/esm/index.js"),
+        },
+        {
+          find: /^react-data-table-component$/,
+          replacement: resolve(
+            "node_modules/react-data-table-component/dist/index.es.js",
+          ),
+        },
+      ],
     },
   },
   build: {

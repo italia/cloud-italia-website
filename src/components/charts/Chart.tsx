@@ -38,6 +38,8 @@ const Chart = ({ data, showHeading = true }: ChartProps) => {
         data={data.selectChart?.chartData as FieldDataType}
         info={info}
         showHeading={showHeading}
+        // Bootstrap Italia sprite (the library defaults to /sprites.svg)
+        spritePath="/bsi-svg/sprites.svg"
         {...extra}
       />
     </div>
