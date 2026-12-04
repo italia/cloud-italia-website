@@ -7324,30 +7324,6 @@ input SeoFilter {
   exists: BooleanType
 }
 
-"""Block of type Gruppo di  grafici (settings_chart_copy1)"""
-type SettingsChartCopy1Record implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  charts: [SettingsChartRecord!]!
-  id: ItemId!
-}
-
 """Block of type Impostazioni grafico (settings_chart)"""
 type SettingsChartRecord implements RecordInterface {
   _createdAt: DateTime!
