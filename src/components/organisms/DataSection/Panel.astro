@@ -24,7 +24,7 @@ const i18n = getI18n(lang);
     {
       charts && charts.length > 0 && (
         <ChartSwitcher
-          client:visible
+          client:only="react"
           charts={charts}
           selectLabel={i18n["chart.select"]}
         >

@@ -8,9 +8,11 @@ import "graph-italia-components/dist/style.css";
 
 type ChartProps = {
   data: ChartFragmentType;
+  /** Show the chart title and subtitle (default true). */
+  showHeading?: boolean;
 };
 
-const Chart = ({ data }: ChartProps) => {
+const Chart = ({ data, showHeading = true }: ChartProps) => {
   const info: InfosType = {
     text: data.info ?? "",
     title: data.title ?? undefined,
@@ -24,8 +26,8 @@ const Chart = ({ data }: ChartProps) => {
     enableDownloadImage: data.downloadImage,
     ...(data.showShare
       ? {
-          shareFunction: (_: string, event?: React.MouseEvent) =>
-            console.log("Share function called", event),
+          shareFunction: (id: string) =>
+            console.log("Share function called", id),
         }
       : {}),
   };
@@ -35,6 +37,7 @@ const Chart = ({ data }: ChartProps) => {
       <ChartWrapper
         data={data.selectChart?.chartData as FieldDataType}
         info={info}
+        showHeading={showHeading}
         {...extra}
       />
     </div>

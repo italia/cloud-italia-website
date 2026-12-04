@@ -17,11 +17,13 @@ const ChartSwitcher = ({ charts, selectLabel }: ChartSwitcherProps) => {
   if (charts.length === 0) return null;
 
   const selected = charts.find((c) => c.id === selectedId) ?? charts[0];
+  const hasSelect = charts.length > 1;
 
   return (
     <div>
-      {charts.length > 1 && (
-        <div className="select-wrapper mb-4 col-lg-6 col-12 px-0">
+      {hasSelect && (
+        // mt-5: the Bootstrap Italia label is absolutely positioned above the select
+        <div className="select-wrapper mt-5 mb-4 col-lg-6 col-12 px-0">
           <label htmlFor={selectId}>{selectLabel}</label>
           <select
             id={selectId}
@@ -36,8 +38,10 @@ const ChartSwitcher = ({ charts, selectLabel }: ChartSwitcherProps) => {
           </select>
         </div>
       )}
-      {/* key forces a full remount so the chart library re-initialises */}
-      <Chart key={selected.id} data={selected} />
+      {/* key forces a full remount so the chart library re-initialises.
+          With the select, title and subtitle are hidden: the select already
+          shows the selected chart. */}
+      <Chart key={selected.id} data={selected} showHeading={!hasSelect} />
     </div>
   );
 };
