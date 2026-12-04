@@ -221,7 +221,7 @@ export const PanelFragment = graphql(
       id
       paragraph
       title
-      chart {
+      charts {
         ...ChartFragment
       }
       externalLink {

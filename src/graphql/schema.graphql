@@ -1440,7 +1440,7 @@ type FileField implements FileFieldInterface {
     """
     Controls the "punch" value (~contrast) of the blurhash decoding algorithm (defaults to 1.0)
     """
-    punch: Float! = 1.0
+    punch: Float! = 1
 
     """Maximum image dimension (defaults to 24px)"""
     size: Int! = 24
@@ -1539,7 +1539,7 @@ interface FileFieldInterface {
     """
     Controls the "punch" value (~contrast) of the blurhash decoding algorithm (defaults to 1.0)
     """
-    punch: Float! = 1.0
+    punch: Float! = 1
 
     """Maximum image dimension (defaults to 24px)"""
     size: Int! = 24
@@ -5763,7 +5763,7 @@ type PanelRecord implements RecordInterface {
   _status: ItemStatus!
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
-  chart: SettingsChartRecord!
+  charts: [SettingsChartRecord!]!
   externalLink: ExternalLinkRecord!
   id: ItemId!
   paragraph(
@@ -7322,6 +7322,30 @@ input SeoFilter {
   Filter records with the specified field defined (i.e. with any value) or not
   """
   exists: BooleanType
+}
+
+"""Block of type Gruppo di  grafici (settings_chart_copy1)"""
+type SettingsChartCopy1Record implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  charts: [SettingsChartRecord!]!
+  id: ItemId!
 }
 
 """Block of type Impostazioni grafico (settings_chart)"""
@@ -8965,7 +8989,7 @@ type UploadVideoField {
     """
     Controls the "punch" value (~contrast) of the blurhash decoding algorithm (defaults to 1.0)
     """
-    punch: Float! = 1.0
+    punch: Float! = 1
 
     """Maximum image dimension (defaults to 24px)"""
     size: Int! = 24

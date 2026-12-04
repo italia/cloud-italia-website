@@ -15,7 +15,7 @@ export type HighlightsProps = {
 export type PanelProps = {
   title: string;
   paragraph: string;
-  chart?: ChartFragmentType;
+  charts?: ChartFragmentType[];
   externalLink?: LinkProps;
 };
 

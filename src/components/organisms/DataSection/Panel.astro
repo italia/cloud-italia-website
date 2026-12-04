@@ -1,13 +1,16 @@
 ---
 import { Link } from "@components/atoms/Link";
 
-import Chart from "@components/charts/Chart";
+import ChartSwitcher from "@components/charts/ChartSwitcher";
 import Loader from "@components/Loader.astro";
+import { getI18n } from "@i18n/microcopy";
 import type { PanelProps } from "./types";
 
 type Props = PanelProps;
 
-const { title, paragraph, chart, externalLink } = Astro.props;
+const { title, paragraph, charts, externalLink } = Astro.props;
+const lang = Astro.locals.lang || "it";
+const i18n = getI18n(lang);
 ---
 
 <div class="row align-items-top justify-content-between mb-5">
@@ -19,12 +22,16 @@ const { title, paragraph, chart, externalLink } = Astro.props;
   </div>
   <div class="col-12">
     {
-      chart && (
-        <Chart client:visible data={chart}>
+      charts && charts.length > 0 && (
+        <ChartSwitcher
+          client:visible
+          charts={charts}
+          selectLabel={i18n["chart.select"]}
+        >
           <div slot="fallback">
             <Loader />
           </div>
-        </Chart>
+        </ChartSwitcher>
       )
     }
     {
