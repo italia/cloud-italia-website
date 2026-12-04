@@ -5,6 +5,10 @@ import type { SectionBackground } from "@utils/background";
 import { DatoBlockModel } from "@utils/cmsMapper";
 import { getLocaleValue } from "@utils/getLocaleValue";
 import { linkResolver } from "@utils/linkResolver";
+import {
+  mapNewsToCardEditorialNewsProps,
+  mapStoryToCardEditorialNewsProps,
+} from "@utils/mappers";
 
 type Props = {
   block: NewsFeedFragmentType;
@@ -33,20 +37,12 @@ const buttonLabel = block.cta?.label;
         return {
           componentName: "CardEditorialNews",
           title: tab.title,
-          news: tab.news.map((n) => {
-            const link = getLocaleValue(n.allLinkLocales, lang, "");
-            const topic = getLocaleValue(n.allTopicLocales, lang, null);
-            return {
-              id: n.id,
-              title: getLocaleValue(n.allTitleLocales, lang, ""),
-              description: getLocaleValue(n.allParagraphLocales, lang, ""),
-              image: n.image,
-              linkTo: link || "#",
-              category: getLocaleValue(topic?._allLabelLocales, lang, ""),
-              dateTime: n.publishedAt,
-              action: link ? new URL(link).host : "",
-            };
-          }),
+          // News items link out; story items are internal pages
+          news: tab.news.map((n) =>
+            n.__typename === "StoryItemRecord"
+              ? mapStoryToCardEditorialNewsProps(n, lang)
+              : mapNewsToCardEditorialNewsProps(n, lang),
+          ),
         };
 
       case DatoBlockModel.StoryTab:

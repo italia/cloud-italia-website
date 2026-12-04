@@ -289,24 +289,6 @@ export const WebinarItemFragment = graphql(
 
 export type WebinarItemFragmentType = FragmentOf<typeof WebinarItemFragment>;
 
-export const NewsTabFragment = graphql(
-  `
-    fragment NewsTabFragment on NewsTabRecord @_unmask {
-      ... on RecordInterface {
-        componentName: __typename
-      }
-      id
-      title
-      news {
-        ...NewsItemFragment
-      }
-    }
-  `,
-  [NewsItemFragment, InternalLinkFragment],
-);
-
-export type NewsTabFragmentType = FragmentOf<typeof NewsTabFragment>;
-
 export const StoryCardFragment = graphql(
   `
     fragment StoryCardFragment on StoryItemRecord @_unmask {
@@ -342,6 +324,30 @@ export const StoryCardFragment = graphql(
 );
 
 export type StoryCardFragmentType = FragmentOf<typeof StoryCardFragment>;
+
+export const NewsTabFragment = graphql(
+  `
+    fragment NewsTabFragment on NewsTabRecord @_unmask {
+      ... on RecordInterface {
+        componentName: __typename
+      }
+      id
+      title
+      news {
+        __typename
+        ... on NewsItemRecord {
+          ...NewsItemFragment
+        }
+        ... on StoryItemRecord {
+          ...StoryCardFragment
+        }
+      }
+    }
+  `,
+  [NewsItemFragment, StoryCardFragment, InternalLinkFragment],
+);
+
+export type NewsTabFragmentType = FragmentOf<typeof NewsTabFragment>;
 
 export const InsightCardFragment = graphql(
   `

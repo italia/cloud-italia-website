@@ -12,8 +12,10 @@ import { isDraftModeEnabled } from "@lib/draftMode";
 import {
   mapNewsToCardEditorialNewsProps,
   mapResourceToResourceProps,
+  mapStoryToCardEditorialNewsProps,
   mapStoryToCardEditorialStoryProps,
   mapWebinarToCardEditorialNewsProps,
+  sortByDateDesc,
 } from "@utils/mappers";
 import type { ElementType, UpdateTabSectionProps } from "./types";
 
@@ -63,13 +65,22 @@ function getFilteredItems(tabType: ElementType, tabCategoryReference?: string) {
       );
 
     case "news_item":
+      // The news tab lists stories too (as internal links), newest first
       const filteredNews = news.filter((n) =>
         n.data.allTitleLocales?.some((item) => item.locale === lang),
       );
-
-      return filteredNews.map((n) =>
-        mapNewsToCardEditorialNewsProps(n.data, lang),
+      const storiesAsNews = stories.filter((s) =>
+        s.data.allTitleLocales?.some((item) => item.locale === lang),
       );
+
+      return sortByDateDesc([
+        ...filteredNews.map((n) =>
+          mapNewsToCardEditorialNewsProps(n.data, lang),
+        ),
+        ...storiesAsNews.map((s) =>
+          mapStoryToCardEditorialNewsProps(s.data, lang),
+        ),
+      ]);
 
     case "webinar_item":
       const filteredWebinars = webinars.filter((w) =>

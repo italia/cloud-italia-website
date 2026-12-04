@@ -48,6 +48,29 @@ export const mapStoryToCardEditorialStoryProps = (
   };
 };
 
+/** A story shown among news (news card layout): an internal link. */
+export const mapStoryToCardEditorialNewsProps = (
+  story: StoryCardFragmentType,
+  lang: SiteLocale,
+): CardEditorialNewsProps => {
+  const topic = getLocaleValue(story.allTopicLocales, lang, null);
+  return {
+    id: story.id,
+    title: getLocaleValue(story.allTitleLocales, lang, ""),
+    description: getLocaleValue(story.allParagraphLocales, lang, "") || "",
+    image: story.image,
+    linkTo: linkResolver(story.id, lang),
+    category: getLocaleValue(topic?._allLabelLocales, lang, ""),
+    dateTime: story.publishedAt || undefined,
+    lang: lang,
+    isExternal: false,
+  };
+};
+
+/** Newest first; items without a date go last. */
+export const sortByDateDesc = <T extends { dateTime?: string }>(items: T[]) =>
+  [...items].sort((a, b) => (b.dateTime ?? "").localeCompare(a.dateTime ?? ""));
+
 export const mapWebinarToCardEditorialNewsProps = (
   webinar: WebinarItemFragmentType,
   lang: SiteLocale,

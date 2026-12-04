@@ -5456,6 +5456,8 @@ type NewsItemRecord implements RecordInterface {
   ): NewsTopicRecord!
 }
 
+union NewsTabModelNewsField = NewsItemRecord | StoryItemRecord
+
 """Block of type Tab contenuto esterno (news_tab)"""
 type NewsTabRecord implements RecordInterface {
   _createdAt: DateTime!
@@ -5477,7 +5479,7 @@ type NewsTabRecord implements RecordInterface {
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
   id: ItemId!
-  news: [NewsItemRecord!]!
+  news: [NewsTabModelNewsField!]!
   title: String!
 }
 
