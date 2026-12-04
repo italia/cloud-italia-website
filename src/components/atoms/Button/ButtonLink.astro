@@ -16,7 +16,12 @@ const {
   icon,
 } = Astro.props;
 
-const { className, colorIcon } = getButtonClasses(variant, size, !!icon);
+// External links (opened in a new tab) get the external-link icon
+// automatically, unless an explicit icon is passed.
+const finalIcon =
+  icon ?? (openInNewTab && !download ? "it-external-link" : undefined);
+
+const { className, colorIcon } = getButtonClasses(variant, size, !!finalIcon);
 
 const target = openInNewTab ? "_blank" : "_self";
 const rel = openInNewTab ? "noopener noreferrer" : undefined;
@@ -40,6 +45,6 @@ const ariaLabel = download
   rel={rel}
   target={target}
 >
-  <ButtonBase label={label} icon={icon} colorIcon={colorIcon} />
+  <ButtonBase label={label} icon={finalIcon} colorIcon={colorIcon} />
   <span class="visually-hidden">{ariaLabel}</span>
 </a>
