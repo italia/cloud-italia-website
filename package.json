@@ -58,7 +58,7 @@
     "lint-staged": "^17.6.3",
     "prettier-plugin-astro": "^1.1.2",
     "sass-embedded": "^1.108.2",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   },
   "lint-staged": {
     "**/*.{js,ts,tsx,astro,scss}": [
