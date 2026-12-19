@@ -68,7 +68,9 @@ export function PaginatedCollection({
   const filteredItems =
     selectedCategory === labelForAll
       ? items
-      : items.filter((item) => item.category?.includes(selectedCategory));
+      : items.filter((item) =>
+          [item.category].flat().includes(selectedCategory),
+        );
 
   const totalPages = Math.ceil(filteredItems.length / perPage);
   const start = (page - 1) * perPage;

@@ -1,10 +1,12 @@
+import { slugify } from "./slugify";
+
 export const initFilters = () => {
   const container = document.querySelector("#filter-container") as HTMLElement;
   const sections = document.querySelectorAll(".filter-section");
 
   if (!container) return;
 
-  const labelForAll = container.dataset.labelForAll?.toLowerCase().trim() || "";
+  const slugForAll = slugify(container.dataset.labelForAll || "");
 
   const buttons = container.querySelectorAll("button");
 
@@ -13,18 +15,14 @@ export const initFilters = () => {
       const labelSpan = btn.querySelector(".chip-label");
       if (!labelSpan) return;
 
-      const filterText = labelSpan.textContent.trim();
-      const filterSlug = filterText
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^\w-]+/g, "");
+      const filterSlug = slugify(labelSpan.textContent);
 
       sections.forEach((section) => {
         const sectionTopic = section.getAttribute("data-topic");
         const desktopView = section.querySelector(".content-desktop");
         const mobileView = section.querySelector(".content-mobile");
 
-        if (filterSlug === labelForAll) {
+        if (filterSlug === slugForAll) {
           desktopView?.classList.add("d-none", "d-lg-block");
           desktopView?.classList.remove("d-block");
 
@@ -55,8 +53,7 @@ export const initFilters = () => {
 
   const defaultBtn = Array.from(buttons).find(
     (b) =>
-      b.querySelector(".chip-label")?.textContent?.toLowerCase().trim() ===
-      labelForAll,
+      slugify(b.querySelector(".chip-label")?.textContent || "") === slugForAll,
   );
 
   if (defaultBtn) {
