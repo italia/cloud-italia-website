@@ -1,9 +1,18 @@
 ---
+import { getI18n } from "@i18n/microcopy";
 import ItInfoCircle from "@static/assets/ItInfoCircle.astro";
+import { markExternalLinks } from "@utils/externalLinks";
 import type { CalloutProps } from "./types";
 
 type Props = CalloutProps;
 const { visuallyHidden, title, paragraph } = Astro.props;
+
+const t = getI18n(Astro.locals.lang || "it");
+const content = markExternalLinks(
+  paragraph,
+  t["link.external"],
+  Astro.site?.host,
+);
 ---
 
 <div class="callout note">
@@ -13,6 +22,6 @@ const { visuallyHidden, title, paragraph } = Astro.props;
       {visuallyHidden && <span class="visually-hidden">{visuallyHidden}</span>}
       <span class="text">{title}</span>
     </div>
-    <Fragment set:html={paragraph} />
+    <Fragment set:html={content} />
   </div>
 </div>
