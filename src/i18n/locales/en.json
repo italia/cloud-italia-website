@@ -17,6 +17,7 @@
   "header.skiplink": "Navigation shortcuts",
   "header.metaNav": "Accessory navigation",
   "filter.topic": "Topic: ",
+  "search.error": "The search failed. Please try again later.",
   "card.topic": "Category: ",
   "card.action": "Related links: ",
   "loading": "Loading...",

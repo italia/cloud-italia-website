@@ -17,6 +17,7 @@
   "header.skiplink": "Scorciatoie di navigazione",
   "header.metaNav": "Navigazione accessoria",
   "filter.topic": "Argomento: ",
+  "search.error": "La ricerca non è riuscita. Riprova più tardi.",
   "card.topic": "Categoria: ",
   "card.action": "Link correlati: ",
   "loading": "Caricamento...",

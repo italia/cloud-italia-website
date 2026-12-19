@@ -12,6 +12,7 @@ type FullTextSearchProps = {
   inputPlaceholder: string;
   labelForAllResult: string;
   labelForNoResult: string;
+  labelForError: string;
   ariaLabelExternalLink?: string;
   ariaLabelDownloadLink?: string;
   ariaLabelInternalLink?: string;
@@ -22,6 +23,7 @@ export const FullTextSearch = ({
   inputPlaceholder,
   labelForAllResult,
   labelForNoResult,
+  labelForError,
   ariaLabelExternalLink,
   ariaLabelDownloadLink,
   ariaLabelInternalLink,
@@ -30,7 +32,7 @@ export const FullTextSearch = ({
   const [confirmedQuery, setConfirmedQuery] = useState<string>("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
 
   const handleChange = ({
     currentTarget: { value: newValue },
@@ -46,7 +48,7 @@ export const FullTextSearch = ({
     }
 
     setLoading(true);
-    setError(null);
+    setError(false);
 
     setConfirmedQuery(searchQuery);
     const url = `${SEARCH_API_ENDPOINT}?query=${encodeURIComponent(searchQuery)}&lang=${locale}`;
@@ -63,8 +65,8 @@ export const FullTextSearch = ({
       const data: SearchResult[] = await response.json();
       setResults(data);
     } catch (err) {
-      // @ts-ignore
-      setError(`Errore durante la ricerca: ${err.message}`);
+      console.error("Errore durante la ricerca:", err);
+      setError(true);
       setResults([]);
     } finally {
       setLoading(false);
@@ -80,7 +82,12 @@ export const FullTextSearch = ({
         labelButton={labelButton}
         inputPlaceholder={inputPlaceholder}
       />
-      {!loading && confirmedQuery && (
+      {!loading && confirmedQuery && error && (
+        <p className="mt-5 mb-0" role="alert">
+          {labelForError}
+        </p>
+      )}
+      {!loading && confirmedQuery && !error && (
         <SearchResultList
           results={results}
           value={confirmedQuery}
