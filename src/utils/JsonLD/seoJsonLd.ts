@@ -1,6 +1,7 @@
 import rawLinkMap from "@data/linkMap.json";
 import type { SeoFieldFragmentType } from "@graphql/fragment/seoFragments";
 import type { SiteLocale } from "@graphql/types";
+import { getCatalogueTabItems, isValidTabType } from "@utils/catalogueItems";
 import { DatoBlockModel } from "@utils/cmsMapper";
 import {
   getBreadcrumbs,
@@ -409,39 +410,15 @@ export function buildFaqJsonLd({ canonicalUrl, faq }: JsonLdFaqData) {
   };
 }
 
-export function extractListItems(
+const LIST_ITEMS_PER_TAB = 10;
+
+export async function extractListItems(
   content: unknown,
   siteUrl: string | URL,
   locale: SiteLocale,
-): JsonLdListItem[] {
-  const items: JsonLdListItem[] = [];
+): Promise<JsonLdListItem[]> {
+  const tabs: { newsPageTabType: string; filterStory?: { id: string } }[] = [];
   const seen = new Set<unknown>();
-
-  const processCatalogueTabs = (tabs: any) => {
-    if (!tabs) return;
-    tabs.forEach(async (item: any) => {
-      const modelApiKey = item.newsPageTabType;
-      const allItems: { data: { title: string; link?: string; id: string } }[] =
-        await getCollection(modelApiKey);
-      const collection = allItems
-        .slice(0, 10)
-        .filter((item: any) => item.data._locale === locale);
-
-      collection.forEach((entry, index) => {
-        const title = entry.data.title?.trim() || `Item ${index + 1}`;
-        const path = entry.data.link || linkResolver(entry.data.id, locale);
-
-        if (!path || path === "#") return null;
-
-        items.push({
-          "@type": "ListItem",
-          position: items.length + 1,
-          name: title,
-          url: toAbsoluteUrl(path, siteUrl),
-        });
-      });
-    });
-  };
 
   const traverse = (node: unknown) => {
     if (!node || seen.has(node)) return;
@@ -460,14 +437,52 @@ export function extractListItems(
     const componentName = candidate.componentName || candidate.__typename;
 
     if (componentName === DatoBlockModel.CatalogueFeed) {
-      processCatalogueTabs(candidate.tabs);
+      tabs.push(...(candidate.tabs ?? []));
     }
 
     Object.values(candidate).forEach(traverse);
   };
 
   traverse(content);
-  return items;
+  if (!tabs.length) return [];
+
+  const [news, stories, webinars, resources] = await Promise.all([
+    getCollection("news_item"),
+    getCollection("story_item"),
+    getCollection("webinar_item"),
+    getCollection("resource"),
+  ]);
+
+  // The same item can be listed in more than one tab
+  const names = new Map<string, string>();
+
+  for (const { newsPageTabType, filterStory } of tabs) {
+    if (!isValidTabType(newsPageTabType)) continue;
+
+    getCatalogueTabItems(
+      { news, stories, webinars, resources },
+      newsPageTabType,
+      locale,
+      filterStory?.id,
+    )
+      .map((item) => ({
+        name: item.title?.trim(),
+        path: "linkTo" in item ? item.linkTo : item.url,
+      }))
+      .filter(({ name, path }) => name && path && path !== "#")
+      .slice(0, LIST_ITEMS_PER_TAB)
+      .forEach(({ name, path }) => {
+        const url = toAbsoluteUrl(path!, siteUrl);
+        if (!names.has(url)) names.set(url, name!);
+      });
+  }
+
+  return [...names].map(([url, name], index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name,
+    url,
+  }));
 }
 
 export function buildListJsonLd({
