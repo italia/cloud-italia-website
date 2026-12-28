@@ -89,7 +89,7 @@ const jsonLd: JsonLdPageData = {
   publishedAt,
   updatedAt,
   faq: extractFaqItems(content ?? []),
-  listItems: extractListItems(
+  listItems: await extractListItems(
     content ?? [],
     Astro.site || process.env.SITE_URL || "",
     lang,
